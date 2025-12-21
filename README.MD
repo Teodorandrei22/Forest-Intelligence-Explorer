@@ -2,7 +2,7 @@
 
 ## Context
 
-in aceasta tema veti lucra cu date SUMAL 2.0 (transporturi de material lemnos) expuse prin **ZebraHack Data API**. Daca ati participat la hackathon, veti recunoaste o parte din concepte; daca nu, nu este nicio problema — documentatia API-ului si cerintele de mai jos sunt suficiente pentru a porni.
+In aceasta tema veti lucra cu date SUMAL 2.0 (transporturi de material lemnos) expuse prin **ZebraHack Data API**. Daca ati participat la hackathon, veti recunoaste o parte din concepte; daca nu, nu este nici o problema — documentatia API-ului si cerintele de mai jos sunt suficiente pentru a porni.
 
 Obiectivul este sa construiti o aplicatie care nu doar "afiseaza date", ci ajuta un utilizator sa puna intrebari si sa obtina raspunsuri: unde, când, cine si ce se transporta, ce tipare apar si ce merita investigat.
 
@@ -32,7 +32,7 @@ Idei de endpoint‑uri utile (nu trebuie sa le folositi pe toate):
 
 ---
 
-## API public (API #2) — alegeti unul si integrati-l real
+## API public (API #2) - alegeti unul si integrati-l
 
 Alegeti un API care adauga context sau utilitate. Exemple (fara chei sau cu chei usor de obtinut):
 
@@ -100,7 +100,7 @@ Cel putin una dintre:
 - Top operatori intr-o zona (din `GET /heatmap/operators` sau `GET /area/companies`)  
 - Relatii intre companii (din `GET /network/company` + `GET /network/edge`)
 
-Important: includeti un mic "rezumat in cuvinte" (2–5 fraze) pe lânga vizualizare: ce se vede si ce ar putea insemna.
+Important: includeti un mic "rezumat in cuvinte" (2-5 fraze) pe lânga vizualizare: ce se vede si ce ar putea insemna.
 
 ### 4. Integrarea API‑ului public (API #2)
 Exemple de integrare "cu sens" (alegeti una):
@@ -111,7 +111,7 @@ Exemple de integrare "cu sens" (alegeti una):
 
 ### 5. O pagina "Share / Report"
 - Utilizatorul poate salva o selectie (zona+interval+filtre) si obtine un link sau o pagina de rezumat (poate fi doar un URL cu query params).  
-- Pagina include: setarile folosite + 2–3 vizualizari + concluzie scurta.
+- Pagina include: setarile folosite + 2-3 vizualizari + concluzie scurta.
 
 ---
 
