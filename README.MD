@@ -11,7 +11,7 @@ Tema are doua idei‑cheie:
 1. **Folositi doua API‑uri**: ZebraHack Data API + inca un API public (la alegere) pentru a imbogati/explica datele.  
 2. **Libertate de proiectare**: alegeti un use‑case clar (jurnalism civic, analiza operationala, educatie, transparenta) si construiti o experienta utila, nu doar o pagina cu grafice.
 
-Puteti expora si temele propuse la hackathon pentru inspiratie, dar nu este obligatoriu sa le urmati. Le gasiti la https://zebrahack.iqnox.tech/#challenges. 
+Puteti explora si temele propuse la hackathon pentru inspiratie, dar nu este obligatoriu sa le urmati. Le gasiti la https://zebrahack.iqnox.tech/#challenges. 
 
 ---
 
