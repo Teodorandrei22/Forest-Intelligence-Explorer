@@ -1,21 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <title>ZebraHack3.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Intelligence Explorer - Acasă</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
     <header>
-        <h1>Demo ZebraHack</h1>
+        <div class="header-content">
+            <div class="header-main">
+                <h1>🌲 Forest Intelligence Explorer</h1>
+                <p class="header-subtitle">Monitorizare transporturi lemn & Analiza corelații meteo</p>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-btn active">Acasă</a>
+                <a href="explorare.html" class="nav-btn">Explorare</a>
+                <a href="limitari-etika.html" class="nav-btn">Limitări & Etică</a>
+            </nav>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="nav-mobile">
+            <a href="index.html" class="nav-btn active">Acasă</a>
+            <a href="explorare.html" class="nav-btn">Explorare</a>
+            <a href="limitari-etika.html" class="nav-btn">Limitări & Etică</a>
+        </nav>
     </header>
-    <main>
-        <button type="button" class="health-btn" id="health-btn">Verificare health</button>
-        <div id="health-status" class="status">Așteaptă testul...</div>
-    </main>
-    <footer>Nume echipa</footer>
 
-    <script src="scripts/zebrahack_client.js"></script>
-    <script src="scripts/index.js"></script>
+    <main>
+        <div class="hero">
+            <img src="assets/Iarna-in-Varful-Ciucas-Zbor-peste-Muntii-Romaniei-71.jpg" alt="Munți iarnă" class="hero-bg">
+            <div class="hero-content">
+                <h2>Investigator Toolkit pentru Transporturi de Lemn</h2>
+                <p class="hero-subtitle">Descoperă modele ascunse în datele transporturilor și corelațiile cu vremea</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <img src="assets/toamna-romania.jpg" alt="Pădure toamnă" class="card-bg-img">
+                <h3>📋 De ce tema aceasta?</h3>
+                <p>Transporturile de material lemnos sunt critice pentru economia forestieră, dar și pentru monitorizare de mediu. Folosim <strong>datele SUMAL 2.0</strong> (Sistemul Unic de Management al Autorităților locale) pentru a identifica:</p>
+                <ul>
+                    <li>Vârfuri anormale de activitate</li>
+                    <li>Corelații cu factori meterologici</li>
+                    <li>Tipare operaționale și rute preferențiale</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🎯 Use-case: Jurnalism civic</h3>
+                <p><strong>Cine folosește:</strong> Reporteri de investigații, ONG-uri de mediu, cercetători</p>
+                <p><strong>Ce vor:</strong> Semnal de investigație, nu dovadă; identificare anomalii; explicații contextualizate</p>
+                <p><strong>Beneficiu:</strong> Accelerează descoperirea unor situații neobișnuite în transporturi</p>
+            </div>
+
+            <div class="info-card">
+                <img src="assets/Romania_Salbatica_thumb_07.jpg" alt="Natură sălbatică" class="card-bg-img">
+                <h3>🔍 Pașii investigației</h3>
+                <ol>
+                    <li><strong>Alege o întrebare</strong> - Ce vrei să știi despre transporturile din zonă?</li>
+                    <li><strong>Selectează zona și perioada</strong> - Zoom pe hartă, apoi apasă "Analizează"</li>
+                    <li><strong>Observă corelații</strong> - Grafice, hărți și analize în timp real</li>
+                    <li><strong>Citeşte rezumatul</strong> - Explicații pentru oameni obișnuiți</li>
+                    <li><strong>Partajează</strong> - Salvează și distribuie analiza</li>
+                </ol>
+            </div>
+
+            <div class="info-card">
+                <h3>📊 Surse de date</h3>
+                <p><strong>1. ZebraHack API (SUMAL 2.0)</strong></p>
+                <ul>
+                    <li>Evoluția zilnică a transporturilor</li>
+                    <li>Date despre specii și volum</li>
+                    <li>Companiile care se ocupă de transport</li>
+                    <li>Heatmap cu transporturile</li>
+                </ul>
+                <p><strong>2. Open-Meteo</strong></p>
+                <ul>
+                    <li>Precipitații și temperaturi</li>
+                    <li>Permite corelații cu activitațile de exploatare</li>
+                </ul>
+            </div>
+
+            <div class="info-card highlight-card">
+                <h3>⚠️ Important: Limitări și etică</h3>
+                <p>Datele pot fi incomplete sau cu latență. <strong>Corelațiile nu implică cauzalitate.</strong> Folosiți ca semnal de investigație, nu ca dovadă definitivă. Citiți secțiunea "Limitări & Etică" pentru detalii.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="explorare.html" class="primary-btn large">🚀 Pornește Explorarea</a>
+        </div>
+    </main>
+
+    <footer>
+        Temă Tehnologii Web - Constantinescu Teodor-Andrei 323AB
+    </footer>
+
+    <script src="scripts/hamburger.js"></script>
 </body>
 </html>

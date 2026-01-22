@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Intelligence Explorer - Limitări & Etică</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/limitari-etika.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-main">
+                <h1>🌲 Forest Intelligence Explorer</h1>
+                <p class="header-subtitle">Monitorizare transporturi lemn & Analiza corelații meteo</p>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-btn">Acasă</a>
+                <a href="explorare.html" class="nav-btn">Explorare</a>
+                <a href="limitari-etika.html" class="nav-btn active">Limitări & Etică</a>
+            </nav>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="nav-mobile">
+            <a href="index.html" class="nav-btn">Acasă</a>
+            <a href="explorare.html" class="nav-btn">Explorare</a>
+            <a href="limitari-etika.html" class="nav-btn active">Limitări & Etică</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="ethics-container">
+            <img src="assets/lacul-fantanele.jpg" alt="Lac montane" class="ethics-header-bg">
+            <h2><span>Limitări, Etică și Glosar</span></h2>
+
+            <div class="ethics-grid">
+                <div class="ethics-card">
+                    <h3>⚠️ Limitări Tehnice</h3>
+                    <ul>
+                        <li><strong>Latență:</strong> Datele SUMAL 2.0 pot fi cu 1-3 zile în urmă</li>
+                        <li><strong>Cobertura:</strong> Nu toate transporturile pot fi înregistrate (anumite zone rurale)</li>
+                        <li><strong>Completitudine:</strong> Anumite câmpuri (specie, volum) pot fi incomplete</li>
+                        <li><strong>Meteo:</strong> Datele Open-Meteo sunt estimate pe grid, nu măsurate direct în locație</li>
+                    </ul>
+                </div>
+
+                <div class="ethics-card">
+                    <h3>🎯 Limitări Interpretative</h3>
+                    <ul>
+                        <li><strong>Corelație ≠ Cauzalitate:</strong> Dacă ploaia și transporturile cresc în același timp, nu înseamnă că ploaia cauzează transporturi</li>
+                        <li><strong>Confundatori ascunși:</strong> Factori necunoscuți (orar, trasee, zile festive) pot explica corelații</li>
+                        <li><strong>Anomalii pot fi false:</strong> Pragurile folosite sunt simple; verifică manual</li>
+                    </ul>
+                </div>
+
+                <div class="ethics-card">
+                    <h3>📋 Etică și Folosire Responsabilă</h3>
+                    <ul>
+                        <li><strong>Nu acuza:</strong> Folosiți ca semnal de investigație, nu dovadă</li>
+                        <li><strong>Verifică multiple surse:</strong>Comparați cu alte date (poze satelit, rapoarte locale)</li>
+                        <li><strong>Contextul e important:</strong> O creștere în transporturi poate fi legală și explicabilă</li>
+                        <li><strong>Protejează date sensibile:</strong> Rapoartele conțin informații geografice precise</li>
+                    </ul>
+                </div>
+
+                <div class="ethics-card">
+                    <h3>📚 Glosar</h3>
+                    <ul>
+                        <li><strong>SUMAL 2.0:</strong> Sistemul Unic de Management al Autorizaților Locale - bază cu date de transport</li>
+                        <li><strong>Bbox:</strong> Bounding box - zona geografică (colț NV - colț SE)</li>
+                        <li><strong>Anomalie:</strong> Valoare care depășește un anumit prag (ex. 60 %)</li>
+                        <li><strong>Corelație:</strong> Două variabile se mișcă împreună (pozitiv/negativ)</li>
+                        <li><strong>Specie:</strong> Tipul de lemn (ex. pin, stejar, molid)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Temă Tehnologii Web - Constantinescu Teodor-Andrei 323AB
+    </footer>
+
+    <script src="scripts/hamburger.js"></script>
+</body>
+</html>

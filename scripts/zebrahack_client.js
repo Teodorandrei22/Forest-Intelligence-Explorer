@@ -1,62 +1,47 @@
 (function (global) {
-  /**
-   * ZebraHackClient encapsulates base URL handling, common headers, and JSON
-   * parsing so UI code can call the API consistently.
-   */
-  class ZebraHackClient {
-    /**
-     * @param {{ baseUrl?: string; appKey?: string }} [config]
-     */
-    constructor({
-      baseUrl = "https://zebrahack.iqnox.tech",
-      appKey = "",
-    } = {}) {
-      this.baseUrl = baseUrl.replace(/\/$/, "");
-      this.appKey = appKey;
+    class ZebraHackClient {
+        constructor({ baseUrl = "https://zebrahack.iqnox.tech/api", appKey = "tema4-tw" } = {}) {
+            this.baseUrl = baseUrl.replace(/\/$/, "");
+            this.appKey = appKey;
+        }
+
+        async request(path, queryParams = {}) {
+            const url = new URL(`${this.baseUrl}${path}`);
+
+            Object.keys(queryParams).forEach(key => {
+                if (queryParams[key]) url.searchParams.append(key, queryParams[key]);
+            });
+
+            const response = await fetch(url, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-App-Key": this.appKey
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`API Error ${response.status}: ${await response.text()}`);
+            }
+
+            return response.json();
+        }
+
+        getTransports(bbox, start, end) {
+            return this.request("/area/transports", { bbox, start, end });
+        }
+
+        getInsights(start, end) {
+            return this.request("/insights", { start, end });
+        }
+
+        getHeatmapCells(bbox, zoom = 10) {
+            return this.request("/heatmap", { bbox, zoom });
+        }
+
+        getCompanies(bbox) {
+            return this.request("/area/companies", { bbox });
+        }
     }
 
-    /**
-     * Perform a GET request with JSON parsing and error handling.
-     * @param {string} path
-     * @returns {Promise<any>}
-     */
-    async request(path) {
-      const headers = {
-        "Content-Type": "application/json",
-      };
-      if (this.appKey) {
-        headers["X-App-Key"] = this.appKey;
-      }
-
-      const response = await fetch(`${this.baseUrl}${path}`, {
-        method: "GET",
-        headers,
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || `HTTP error ${response.status}`);
-      }
-
-      return response.json();
-    }
-
-    /**
-     * Convenience wrapper for `/api/health`.
-     * @returns {Promise<any>}
-     */
-    health() {
-      return this.request("/api/health");
-    }
-
-    // TODO: add implementations for the other endpoints that you need to implement the challange for your project.
-  }
-
-  global.ZebraHackApi = {
-    ZebraHackClient,
-    /**
-     * @param {{ baseUrl?: string; appKey?: string }} [config]
-     */
-    createClient: (config) => new ZebraHackClient(config || {}),
-  };
+    global.ZebraHackApi = { createClient: (cfg) => new ZebraHackClient(cfg) };
 })(window);

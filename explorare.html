@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Intelligence Explorer - Explorare</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/explorare.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-main">
+                <h1>🌲 Forest Intelligence Explorer</h1>
+                <p class="header-subtitle">Monitorizare transporturi lemn & Analiza corelații meteo</p>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-btn">Acasă</a>
+                <a href="explorare.html" class="nav-btn active">Explorare</a>
+                <a href="limitari-etika.html" class="nav-btn">Limitări & Etică</a>
+            </nav>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="nav-mobile">
+            <a href="index.html" class="nav-btn">Acasă</a>
+            <a href="explorare.html" class="nav-btn active">Explorare</a>
+            <a href="limitari-etika.html" class="nav-btn">Limitări & Etică</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dashboard-header">
+            <img src="assets/cheile_bicazului.jpg" alt="Chei montane" class="dashboard-header-bg">
+            <h2>Explorator de Zonă</h2>
+            <p>Selectează zona pe hartă, configurează filtrele și analizează datele</p>
+        </div>
+
+        <div class="controls-container">
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label>Întrebarea ta</label>
+                    <select id="question-select">
+                        <option value="operators-weather">Care sunt firmele cu cele mai multe transporturi?</option>
+                        <option value="species-weather">Ce resursă este expusă?</option>
+                        <option value="weather-correlation">Cum afectează vremea volumul de transport?</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Dată Start</label>
+                    <input type="date" id="date-start" value="2023-11-01">
+                </div>
+                <div class="control-group">
+                    <label>Dată Final</label>
+                    <input type="date" id="date-end" value="2023-11-07">
+                </div>
+                <div class="control-group shrink">
+                    <label>Status</label>
+                    <div id="status-chip" class="status-chip">Gata</div>
+                </div>
+                <button id="analyze-btn" class="action-btn">Analizează Zona</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card map-card">
+                <div class="card-head">
+                    <div>
+                        <h3>Explorare Zonă pe Hartă</h3>
+                        <div id="location-info" class="location-info"></div>
+                    </div>
+                </div>
+
+                <div style="position: relative;">
+                    <div id="map"></div>
+
+                </div>
+
+                <div class="map-instructions">
+                    <span id="map-feedback" class="info-text">
+                        ℹ️ Folosește zoom pentru a încadra zona, apoi apasă Analizează.
+                    </span>
+                </div>
+            </div>
+
+            <div class="card stats-card">
+                <div class="card-head">
+                    <div>
+                        <h3>Insights Vizuale</h3>
+                    </div>
+                    <span class="badge">Grafic</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card anomalies-card">
+                <div class="card-head">
+                    <h3>Anomalii Detectate</h3>
+                </div>
+                <div id="anomalies-list" class="anomalies-list">
+                    <p class="muted">Analizează o zonă pentru a detecta anomalii</p>
+                </div>
+            </div>
+
+            <div class="card report-card">
+                 <div class="card-head">
+                    <h3>Rezumat Analiză</h3>
+                </div>
+                <div id="stats-summary" class="summary-text">
+                    <p class="muted">Alege o zonă și apasă Analizează pentru rezultate.</p>
+                </div>
+            </div>
+
+            <div class="card operators-card">
+                <div class="card-head">
+                    <h3>Listă Detaliată</h3>
+                    <span class="badge">Top 5</span>
+                </div>
+                <div id="operators-list" class="operators-list">
+                    <p class="muted">Rezultatele vor apărea aici</p>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <div class="card-head">
+                    <h3>📄 Raport și Partajare</h3>
+                    <span class="badge">Report</span>
+                </div>
+                <div id="report-text" class="report-content">
+                    <p class="muted">Raportul va apărea după prima analiză.</p>
+                </div>
+                <div class="share-row">
+                    <input id="share-link" readonly placeholder="Link-ul va apărea aici" aria-label="Link partajabil">
+                    <button id="share-btn" class="action-btn ghost">📋 Copiază link</button>
+                    <button id="download-btn" class="action-btn ghost">📥 Download Report</button>
+                </div>
+                <p class="note">Link-ul reține zona (bbox), intervalul și întrebarea curentă.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Temă Tehnologii Web - Constantinescu Teodor-Andrei 323AB
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="scripts/zebrahack_client.js"></script>
+    <script src="scripts/explorare.js"></script>
+    <script src="scripts/hamburger.js"></script>
+</body>
+</html>
